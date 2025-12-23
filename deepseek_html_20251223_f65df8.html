@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toán Lớp 10 - Đại Số Tổ Hợp</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .title-icon {
+            margin-right: 15px;
+            font-size: 2.8rem;
+            vertical-align: middle;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 400;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .chapter {
+            font-size: 1.8rem;
+            color: #ffeb3b;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .lesson-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            padding: 25px 25px 15px;
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+        }
+        
+        .card-header.lesson-1 {
+            background: linear-gradient(90deg, #ff7e5f 0%, #feb47b 100%);
+        }
+        
+        .card-header.lesson-2 {
+            background: linear-gradient(90deg, #2193b0 0%, #6dd5ed 100%);
+        }
+        
+        .card-header.lesson-3 {
+            background: linear-gradient(90deg, #8e2de2 0%, #4a00e0 100%);
+        }
+        
+        .lesson-number {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .lesson-icon {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .lesson-title {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .card-body {
+            padding: 25px;
+            flex-grow: 1;
+        }
+        
+        .lesson-description {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(75, 108, 183, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(75, 108, 183, 0.4);
+            background: linear-gradient(90deg, #182848 0%, #4b6cb7 100%);
+        }
+        
+        .btn i {
+            margin-left: 8px;
+        }
+        
+        .lesson-1 .btn {
+            background: linear-gradient(90deg, #ff7e5f 0%, #feb47b 100%);
+            box-shadow: 0 5px 15px rgba(255, 126, 95, 0.3);
+        }
+        
+        .lesson-1 .btn:hover {
+            background: linear-gradient(90deg, #feb47b 0%, #ff7e5f 100%);
+            box-shadow: 0 8px 20px rgba(255, 126, 95, 0.4);
+        }
+        
+        .lesson-2 .btn {
+            background: linear-gradient(90deg, #2193b0 0%, #6dd5ed 100%);
+            box-shadow: 0 5px 15px rgba(33, 147, 176, 0.3);
+        }
+        
+        .lesson-2 .btn:hover {
+            background: linear-gradient(90deg, #6dd5ed 0%, #2193b0 100%);
+            box-shadow: 0 8px 20px rgba(33, 147, 176, 0.4);
+        }
+        
+        .lesson-3 .btn {
+            background: linear-gradient(90deg, #8e2de2 0%, #4a00e0 100%);
+            box-shadow: 0 5px 15px rgba(142, 45, 226, 0.3);
+        }
+        
+        .lesson-3 .btn:hover {
+            background: linear-gradient(90deg, #4a00e0 0%, #8e2de2 100%);
+            box-shadow: 0 8px 20px rgba(142, 45, 226, 0.4);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+        
+        .wish {
+            font-size: 1.5rem;
+            color: #4b6cb7;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .math-icons {
+            font-size: 2.5rem;
+            margin-top: 15px;
+            color: #4b6cb7;
+        }
+        
+        .math-icons span {
+            margin: 0 10px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .math-icons span:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        .math-icons span:nth-child(3) {
+            animation-delay: 1s;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .lesson-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .chapter {
+                font-size: 1.5rem;
+            }
+            
+            .lesson-title {
+                font-size: 1.7rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card-header, .card-body {
+                padding: 20px;
+            }
+            
+            .title {
+                font-size: 1.7rem;
+            }
+            
+            .title-icon {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="chapter">📘 CHƯƠNG III. ĐẠI SỐ TỔ HỢP</div>
+            <h1 class="title"><span class="title-icon">📊</span> TOÁN HỌC LỚP 10</h1>
+            <p class="subtitle">
+                Chương này giúp học sinh nắm vững các kiến thức cơ bản về hoán vị, nhị thức và quy tắc đếm – nền tảng quan trọng trong Toán học và xác suất.
+            </p>
+        </header>
+        
+        <main>
+            <div class="lesson-cards">
+                <!-- Bài 1: Hoán vị -->
+                <div class="card">
+                    <div class="card-header lesson-1">
+                        <div class="lesson-number"><span class="lesson-icon">🔹</span> BÀI 1</div>
+                        <h2 class="lesson-title">HOÁN VỊ</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="lesson-description">
+                            Tìm hiểu cách sắp xếp các phần tử theo thứ tự khác nhau. 
+                            Bài học này cung cấp kiến thức về các cách sắp xếp n phần tử khác nhau, 
+                            công thức tính số hoán vị và ứng dụng thực tế của hoán vị.
+                        </p>
+                        <a href="https://thanhoai2707.github.io/Nhi-thuc-Newton-10/Nhi%20thuc%20Newton%2010" target="_blank" class="btn">Vào học ngay <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Bài 2: Nhị thức -->
+                <div class="card">
+                    <div class="card-header lesson-2">
+                        <div class="lesson-number"><span class="lesson-icon">🔹</span> BÀI 2</div>
+                        <h2 class="lesson-title">NHỊ THỨC</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="lesson-description">
+                            Khám phá nhị thức Newton và cách khai triển. 
+                            Bài học giới thiệu về công thức nhị thức Newton, 
+                            tam giác Pascal và ứng dụng của nhị thức trong giải toán tổ hợp và xác suất.
+                        </p>
+                        <a href="https://thuyngan594.github.io/Quy_tac_dem/Quy_tac_dem" target="_blank" class="btn">Vào học ngay <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Bài 3: Quy tắc đếm -->
+                <div class="card">
+                    <div class="card-header lesson-3">
+                        <div class="lesson-number"><span class="lesson-icon">🔹</span> BÀI 3</div>
+                        <h2 class="lesson-title">QUY TẮC ĐẾM</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="lesson-description">
+                            Áp dụng quy tắc cộng và nhân trong các bài toán đếm. 
+                            Bài học cung cấp kiến thức về các quy tắc đếm cơ bản, 
+                            phân biệt quy tắc cộng và quy tắc nhân, cùng với các ví dụ minh họa sinh động.
+                        </p>
+                        <a href="https://thanhoai2707.github.io/Nhi-thuc-Newton-Lop-10/NhithuNewton" target="_blank" class="btn">Vào học ngay <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p class="wish">Chúc các em học tốt và khám phá Toán học thật thú vị!</p>
+            <div class="math-icons">
+                <span>📐</span>
+                <span>📊</span>
+                <span>✨</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Thêm hiệu ứng khi di chuột vào các card bài học
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Hiệu ứng cho nút
+            const buttons = document.querySelectorAll('.btn');
+            
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
